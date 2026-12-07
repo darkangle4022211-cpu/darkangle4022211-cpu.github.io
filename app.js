@@ -1,7 +1,7 @@
 const REPO = "darkangle4022211-cpu/hyperdrain-releases";
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const REVIEWS_API = `https://api.github.com/repos/${REPO}/issues?labels=review&state=all&per_page=20`;
-const CACHE_KEY = "hyperdrain_releases_cache_v4";
+const CACHE_KEY = "hyperdrain_releases_cache_v5";
 const INSTALLER_SCRIPT_URL = "https://darkangle4022211-cpu.github.io/install.sh";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
