@@ -1,7 +1,8 @@
-const REPO = "darkangle4022211-cpu/hyperdrain";
+const REPO = "darkangle4022211-cpu/hyperdrain-releases";
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const REVIEWS_API = `https://api.github.com/repos/${REPO}/issues?labels=review&state=all&per_page=20`;
-const CACHE_KEY = "hyperdrain_releases_cache_v3";
+const CACHE_KEY = "hyperdrain_releases_cache_v4";
+const INSTALLER_SCRIPT_URL = "https://darkangle4022211-cpu.github.io/install.sh";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const HERO_SCREENS = [
@@ -83,18 +84,21 @@ function escapeHtml(text) {
 
 function classifyAsset(name) {
   const lower = name.toLowerCase();
-  if (lower.endsWith(".appimage")) return { priority: 1, label: "AppImage" };
-  if (lower.endsWith(".deb")) return { priority: 2, label: ".deb" };
-  if (lower.endsWith(".exe")) return { priority: 3, label: ".exe" };
+  if (lower.endsWith(".deb")) return { priority: 1, label: "Installer (.deb)" };
+  if (lower.endsWith(".exe")) return { priority: 2, label: "Installer (.exe)" };
+  if (lower.endsWith(".msi")) return { priority: 3, label: "Installer (.msi)" };
   if (lower.endsWith(".snap")) return { priority: 4, label: ".snap" };
-  if (lower.endsWith(".zip")) return { priority: 5, label: ".zip" };
   return { priority: 99, label: name };
 }
 
 function getInstallableAssets(release) {
-  return (release.assets || [])
-    .filter((a) => !a.name.endsWith(".json") && !a.name.endsWith(".yml"))
+  const installable = (release.assets || [])
+    .filter((a) => {
+      const n = a.name.toLowerCase();
+      return !n.endsWith(".json") && !n.endsWith(".yml") && !n.endsWith(".appimage") && !n.endsWith(".tar.gz") && !n.endsWith(".tgz");
+    })
     .sort((a, b) => classifyAsset(a.name).priority - classifyAsset(b.name).priority);
+  return installable;
 }
 
 function parseChangelog(body) {
@@ -126,7 +130,7 @@ function renderReleaseTableRows() {
         ? relAssets
             .map((a) => `<a href="${escapeHtml(a.browser_download_url)}" download="${escapeHtml(a.name)}">${escapeHtml(a.name)}</a> <span class="measured muted">(${escapeHtml(formatBytes(a.size))})</span>`)
             .join(", ")
-        : `<span class="muted">Source archive</span>`;
+        : `<span class="muted">Installer archive</span>`;
       return `
         <tr>
           <td class="measured">${escapeHtml(rel.tag_name)}</td>
@@ -186,7 +190,9 @@ function renderReleases(releases, statusLabel) {
     if (heroBtn) {
       heroBtn.href = primary.browser_download_url;
       heroBtn.setAttribute("download", primary.name);
-      heroBtn.textContent = `Download ${primaryInfo.label}`;
+      heroBtn.textContent = primary.name.toLowerCase().endsWith(".deb")
+        ? "Install HyperDrain (.deb)"
+        : `Download ${primaryInfo.label}`;
     }
 
     if (heroAssetMeta) {
@@ -204,13 +210,8 @@ function renderReleases(releases, statusLabel) {
     }
 
     if (installCmd && terminalLabel) {
-      if (primary.name.toLowerCase().endsWith(".appimage")) {
-        terminalLabel.textContent = "Run latest AppImage";
-        installCmd.textContent = `curl -fsSL ${primary.browser_download_url} -o ~/HyperDrain.AppImage && chmod +x ~/HyperDrain.AppImage && ~/HyperDrain.AppImage`;
-      } else if (primary.name.toLowerCase().endsWith(".deb")) {
-        terminalLabel.textContent = "Install latest package";
-        installCmd.textContent = `curl -fsSL ${primary.browser_download_url} -o /tmp/hyperdrain.deb && sudo apt install -y /tmp/hyperdrain.deb`;
-      }
+      terminalLabel.textContent = "One-click install (desktop app + launcher)";
+      installCmd.textContent = `curl -fsSL ${INSTALLER_SCRIPT_URL} | bash`;
     }
   }
 
