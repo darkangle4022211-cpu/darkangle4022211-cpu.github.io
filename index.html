@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HyperDrain, 32-stream resilient desktop downloader</title>
-  <meta name="description" content="HyperDrain splits large transfers across 32 parallel Go streams with fallocate pre-allocation, zombie socket recovery, and SQLite WAL checkpoints.">
+  <title>HyperDrain — Free 32-stream desktop downloader &amp; media hub</title>
+  <meta name="description" content="Free Linux AppImage downloader with 32 parallel Go streams, work-stealing recovery, TMDB Search &amp; Discover (Movies, Series, Anime), Media Library, and Browser Extensions.">
   <link rel="icon" type="image/png" href="./assets/icons/hyperdrain.png">
   <link rel="preconnect" href="https://github.com" crossorigin>
   <link rel="preconnect" href="https://objects.githubusercontent.com" crossorigin>
@@ -13,9 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" type="image/webp" href="./assets/screenshots/search-discover.webp">
-  <link rel="preload" as="image" type="image/webp" href="./assets/screenshots/extension-hub.webp">
+  <link rel="preload" as="image" type="image/webp" href="./assets/screenshots/home-ai.webp">
   <link rel="preload" as="image" type="image/webp" href="./assets/screenshots/active-downloads.webp">
-  <link rel="preload" as="image" type="image/webp" href="./assets/screenshots/websites-browser.webp">
+  <link rel="preload" as="image" type="image/webp" href="./assets/screenshots/saved-sites.webp">
+  <link rel="preload" as="image" type="image/webp" href="./assets/screenshots/extension-hub.webp">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -30,8 +31,8 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#throughput">Engine</a>
-        <a href="#workspaces">Workspaces</a>
-        <a href="#releases">Installers</a>
+        <a href="#workspaces">Features</a>
+        <a href="#releases">AppImage</a>
         <a href="#reviews">Reviews</a>
         <a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases" target="_blank" rel="noopener noreferrer">Releases</a>
       </nav>
@@ -45,20 +46,20 @@
       <div class="container intro-grid">
         <div class="intro-copy">
           <h1>Fast downloads on unstable links.</h1>
-          <p class="lead">Thirty-two streams keep large transfers moving across drops.</p>
+          <p class="lead">Free, 32-stream desktop downloader with Search &amp; Discover for Movies, Series &amp; Anime, a personal Media Library, DPI proxy bypass, and AI troubleshooting.</p>
 
           <div class="intro-actions" id="hero-download-actions">
             <a
               class="btn btn--primary"
               id="primary-download-btn"
-              href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/hyperdrain_1.3.0_amd64.deb"
-              download="hyperdrain_1.3.0_amd64.deb"
-            >Install HyperDrain (.deb)</a>
+              href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/HyperDrain-1.3.0.AppImage"
+              download="HyperDrain-1.3.0.AppImage"
+            >Download HyperDrain (.AppImage)</a>
             <a class="btn" href="#releases" id="hero-all-releases-btn">All releases</a>
           </div>
 
           <p class="intro-note">
-            <span class="measured" id="hero-asset-meta">hyperdrain_1.3.0_amd64.deb (123.9 MB)</span> — system installer for Linux x64.
+            <span class="measured" id="hero-asset-meta">HyperDrain-1.3.0.AppImage (151.9 MB)</span> — standalone Linux x64 AppImage (Windows version coming in the future).
           </p>
         </div>
 
@@ -67,7 +68,7 @@
             <img
               class="stage-img is-visible"
               src="./assets/screenshots/search-discover.webp"
-              alt="HyperDrain desktop console displaying Search and Discover catalog filters"
+              alt="HyperDrain v1.3.0 Search and Discover showing Movies, Web Series, Anime, and Animation"
               width="1920"
               height="1043"
               loading="eager"
@@ -76,8 +77,8 @@
             >
             <img
               class="stage-img"
-              src="./assets/screenshots/extension-hub.webp"
-              alt="HyperDrain Universal Browser Extension Hub ready to connect Chrome, Brave, Edge, and Firefox"
+              src="./assets/screenshots/home-ai.webp"
+              alt="HyperDrain v1.3.0 Home workspace with feature tour and HyperDrain AI assistant"
               width="1920"
               height="1043"
               loading="eager"
@@ -86,7 +87,7 @@
             <img
               class="stage-img"
               src="./assets/screenshots/active-downloads.webp"
-              alt="HyperDrain Active Downloads console showing 60-second throughput and disk write meters"
+              alt="HyperDrain v1.3.0 Active Downloads with 60-second throughput graph and 32 parallel worker bars"
               width="1920"
               height="1043"
               loading="eager"
@@ -94,8 +95,8 @@
             >
             <img
               class="stage-img"
-              src="./assets/screenshots/websites-browser.webp"
-              alt="HyperDrain built-in protected Websites browser with custom launcher"
+              src="./assets/screenshots/saved-sites.webp"
+              alt="HyperDrain v1.3.0 Saved Sites locked to MoviesMod and HiAnime with Check Domains and Add Domain"
               width="1920"
               height="1043"
               loading="eager"
@@ -103,12 +104,12 @@
             >
           </div>
           <div class="intro-stage-bar" role="tablist" aria-label="Preview screen in hero">
-            <button type="button" class="stage-switch is-active" role="tab" aria-selected="true" data-hero-screen="0">Catalog</button>
-            <button type="button" class="stage-switch" role="tab" aria-selected="false" data-hero-screen="1">Extensions</button>
-            <button type="button" class="stage-switch" role="tab" aria-selected="false" data-hero-screen="2">Transfers</button>
-            <button type="button" class="stage-switch" role="tab" aria-selected="false" data-hero-screen="3">Browser</button>
+            <button type="button" class="stage-switch is-active" role="tab" aria-selected="true" data-hero-screen="0">Discover</button>
+            <button type="button" class="stage-switch" role="tab" aria-selected="false" data-hero-screen="1">Home &amp; AI</button>
+            <button type="button" class="stage-switch" role="tab" aria-selected="false" data-hero-screen="2">32 Streams</button>
+            <button type="button" class="stage-switch" role="tab" aria-selected="false" data-hero-screen="3">Saved Sites</button>
           </div>
-          <figcaption class="caption" id="hero-stage-caption">Browse catalogs by genre and rating inside HyperDrain.</figcaption>
+          <figcaption class="caption" id="hero-stage-caption">Search Movies, Web Series, Anime, and Animation with automatic quality and language selection.</figcaption>
         </figure>
       </div>
     </section>
@@ -118,7 +119,7 @@
         <div class="section-head split-head">
           <div>
             <h2>Thirty-two streams vs. one</h2>
-            <p class="lead">Compare parallel WriteAt transfers against single-socket browsers.</p>
+            <p class="lead">Go HTTP/2 byte-range workers with dynamic work-stealing, instant disk reservation, and built-in DPI bypass.</p>
           </div>
           <div class="seg" role="tablist" aria-label="Transfer condition scenarios">
             <button type="button" role="tab" aria-selected="true" data-scenario="congested">Congested</button>
@@ -136,36 +137,36 @@
             <div class="meter meter--cool" aria-hidden="true">
               <span id="bench-browser-meter" style="--meter: 0.12;"></span>
             </div>
-            <p class="bench-note" id="bench-browser-note">Single TCP socket; copies partial temp chunks on finish.</p>
+            <p class="bench-note" id="bench-browser-note">Single TCP socket; loses speed or restarts on drops.</p>
           </div>
 
           <div class="bench-pane">
             <div class="bench-head">
               <span>HyperDrain engine</span>
-              <span class="measured bench-val is-accent" id="bench-hd-stat">32 WriteAt sockets</span>
+              <span class="measured bench-val is-accent" id="bench-hd-stat">32 WriteAt + work-stealing</span>
             </div>
             <div class="meter meter--accent" aria-hidden="true">
               <span id="bench-hd-meter" style="--meter: 1;"></span>
             </div>
-            <p class="bench-note" id="bench-hd-note">Concurrent byte ranges with instant fallocate reservation.</p>
+            <p class="bench-note" id="bench-hd-note">Concurrent byte ranges with fallocate pre-allocation and dynamic chunk stealing.</p>
           </div>
 
           <div class="bench-ledger">
             <div class="ledger-cell">
-              <span class="ledger-key">Allocation</span>
-              <span class="measured ledger-data">fallocate</span>
+              <span class="ledger-key">Disk &amp; resume</span>
+              <span class="measured ledger-data">fallocate + SQLite WAL</span>
             </div>
             <div class="ledger-cell">
-              <span class="ledger-key">Watchdog</span>
-              <span class="measured ledger-data">10 s timeout</span>
+              <span class="ledger-key">Media protocols</span>
+              <span class="measured ledger-data">HTTP/2 · HLS · Magnet · yt-dlp</span>
             </div>
             <div class="ledger-cell">
-              <span class="ledger-key">Resume state</span>
-              <span class="measured ledger-data">SQLite WAL</span>
+              <span class="ledger-key">DPI &amp; proxy bypass</span>
+              <span class="measured ledger-data">ByeDPI · SpoofDPI · Tor</span>
             </div>
             <div class="ledger-cell">
-              <span class="ledger-key">Extension</span>
-              <span class="measured ledger-data">Manifest V3</span>
+              <span class="ledger-key">Access</span>
+              <span class="measured ledger-data">100% Free · No paywall</span>
             </div>
           </div>
         </div>
@@ -175,30 +176,35 @@
     <section id="workspaces" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Four workspaces inside one window</h2>
-          <p class="lead">Select a workspace to inspect the live interface.</p>
+          <h2>What HyperDrain can do</h2>
+          <p class="lead">Select a workspace to inspect the live v1.3.0 interface and capabilities.</p>
         </div>
 
         <div class="pinned-walkthrough" id="pinned-walkthrough">
           <div class="moment-list" role="tablist" aria-label="HyperDrain workspaces">
             <div class="moment-item is-active" data-screen-index="0">
-              <button type="button" class="moment-step" role="tab" aria-selected="true" data-screen-index="0">Extension hub</button>
-              <p class="moment-desc">Connect Chrome, Brave, Edge, or Firefox, or export the ZIP archive.</p>
+              <button type="button" class="moment-step" role="tab" aria-selected="true" data-screen-index="0">Search &amp; Discover</button>
+              <p class="moment-desc">Browse Movies, Web Series, Anime &amp; Animation (TMDB metadata), pick languages or Sub/Dub tracks, choose quality, download single episodes or full Season ZIPs, and auto-route to MoviesMod &amp; HiAnime.</p>
             </div>
 
             <div class="moment-item" data-screen-index="1">
-              <button type="button" class="moment-step" role="tab" aria-selected="false" data-screen-index="1">Search and discover</button>
-              <p class="moment-desc">Filter catalogs by genre, year, and rating without leaving the app.</p>
+              <button type="button" class="moment-step" role="tab" aria-selected="false" data-screen-index="1">Home, Library &amp; AI</button>
+              <p class="moment-desc">Resume from Continue Watching, organize movies, series &amp; extracted Season ZIPs inside Personal Media Library, or ask HyperDrain AI about live errors, speed, and proxies.</p>
             </div>
 
             <div class="moment-item" data-screen-index="2">
-              <button type="button" class="moment-step" role="tab" aria-selected="false" data-screen-index="2">Active downloads</button>
-              <p class="moment-desc">Track network speed, disk write rate, and worker streams live.</p>
+              <button type="button" class="moment-step" role="tab" aria-selected="false" data-screen-index="2">32-Stream Transfers</button>
+              <p class="moment-desc">Download direct files, HLS/m3u8 streams, or Magnet links with 8/16/32 workers, work-stealing, 10s stalled-socket recovery, live throughput graphs, and clean delete from PC.</p>
             </div>
 
             <div class="moment-item" data-screen-index="3">
-              <button type="button" class="moment-step" role="tab" aria-selected="false" data-screen-index="3">Built-in browser</button>
-              <p class="moment-desc">Open isolated web sessions with automatic HLS and MP4 detection.</p>
+              <button type="button" class="moment-step" role="tab" aria-selected="false" data-screen-index="3">Saved Sites &amp; Domain Guard</button>
+              <p class="moment-desc">Locked cleanly to MoviesMod and HiAnime with automatic Check Domains redirect tracking, manual per-site Add Domain updates, ISP block hints, and ByeDPI/SpoofDPI support.</p>
+            </div>
+
+            <div class="moment-item" data-screen-index="4">
+              <button type="button" class="moment-step" role="tab" aria-selected="false" data-screen-index="4">Browser Extension Hub</button>
+              <p class="moment-desc">Load Manifest V3 Video Downloader and Series &amp; Link Finder extensions into Chrome, Brave, Edge, Firefox, or Opera to forward streams and authenticated links over local IPC.</p>
             </div>
           </div>
 
@@ -207,8 +213,8 @@
               <img
                 id="stage-img-0"
                 class="stage-img is-visible"
-                src="./assets/screenshots/extension-hub.webp"
-                alt="HyperDrain Extension Hub with Chrome, Brave, Edge, and Firefox connectors"
+                src="./assets/screenshots/search-discover.webp"
+                alt="HyperDrain v1.3.0 Search and Discover catalog for Movies, Web Series, Anime, and Animation"
                 width="1920"
                 height="1043"
                 loading="eager"
@@ -217,8 +223,8 @@
               <img
                 id="stage-img-1"
                 class="stage-img"
-                src="./assets/screenshots/search-discover.webp"
-                alt="HyperDrain Search and Discover catalog with genre and year filters"
+                src="./assets/screenshots/home-ai.webp"
+                alt="HyperDrain v1.3.0 Home screen with walkthrough cards and HyperDrain AI bar"
                 width="1920"
                 height="1043"
                 loading="eager"
@@ -228,7 +234,7 @@
                 id="stage-img-2"
                 class="stage-img"
                 src="./assets/screenshots/active-downloads.webp"
-                alt="HyperDrain Active Downloads view with real-time throughput graph"
+                alt="HyperDrain v1.3.0 Active Downloads showing 32 worker blocks and live speed graph"
                 width="1920"
                 height="1043"
                 loading="eager"
@@ -237,15 +243,25 @@
               <img
                 id="stage-img-3"
                 class="stage-img"
-                src="./assets/screenshots/websites-browser.webp"
-                alt="HyperDrain built-in Websites browser view with URL bar and custom site launcher"
+                src="./assets/screenshots/saved-sites.webp"
+                alt="HyperDrain v1.3.0 Saved Sites locked to MoviesMod and HiAnime with Check Domains and Add Domain"
+                width="1920"
+                height="1043"
+                loading="eager"
+                decoding="sync"
+              >
+              <img
+                id="stage-img-4"
+                class="stage-img"
+                src="./assets/screenshots/extension-hub.webp"
+                alt="HyperDrain v1.3.0 Extension Hub with Chrome, Brave, Edge, and Firefox connectors"
                 width="1920"
                 height="1043"
                 loading="eager"
                 decoding="sync"
               >
             </div>
-            <p class="caption" id="stage-caption">Universal Browser Extension Hub connecting Chrome, Brave, Edge, and Firefox.</p>
+            <p class="caption" id="stage-caption">TMDB Search &amp; Discover with automatic MoviesMod and HiAnime routing, quality picker, and single-episode downloads.</p>
           </div>
         </div>
       </div>
@@ -255,8 +271,8 @@
       <div class="container">
         <div class="releases-header">
           <div class="section-head">
-            <h2>Installers and release log</h2>
-            <p class="lead">Synced directly from GitHub Releases.</p>
+            <h2>AppImage &amp; release log</h2>
+            <p class="lead">Linux x64 AppImage synced directly from GitHub Releases.</p>
           </div>
           <div class="sync-bar">
             <span class="measured sync-label" id="releases-sync-status">v1.3.0 synced</span>
@@ -267,20 +283,20 @@
         <div class="platform-split">
           <dl class="req-list">
             <div class="req-row">
-              <dt>Target</dt>
-              <dd>Ubuntu and Debian x64</dd>
+              <dt>Download format</dt>
+              <dd>Standalone Linux x64 <span class="measured">.AppImage</span> (bundled Go engine, ffmpeg, yt-dlp)</dd>
             </div>
             <div class="req-row">
-              <dt>Engine</dt>
-              <dd>Go HTTP/2 with <span class="measured">fallocate</span></dd>
+              <dt>Future platforms</dt>
+              <dd>Windows build planned for a future release</dd>
             </div>
             <div class="req-row">
-              <dt>Storage</dt>
-              <dd>SQLite WAL</dd>
+              <dt>License</dt>
+              <dd>100% Free — no trial timer or paywall</dd>
             </div>
             <div class="req-row">
-              <dt>Wake</dt>
-              <dd><span class="measured">hyperdrain://wake</span></dd>
+              <dt>Engine &amp; Proxy</dt>
+              <dd>32-stream Go + <span class="measured">SQLite WAL</span> · ByeDPI / SpoofDPI / Tor</dd>
             </div>
           </dl>
 
@@ -289,24 +305,25 @@
               <span class="measured" id="latest-tag-display">v1.3.0</span>
               <span class="measured" id="latest-date-display">Dec 13, 2026</span>
               <div class="asset-links" id="latest-assets">
-                <a class="chip chip--cool" href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/hyperdrain_1.3.0_amd64.deb" download="hyperdrain_1.3.0_amd64.deb">
-                  hyperdrain_1.3.0_amd64.deb <span class="measured">(123.9 MB)</span>
+                <a class="chip chip--cool" href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/HyperDrain-1.3.0.AppImage" download="HyperDrain-1.3.0.AppImage">
+                  HyperDrain-1.3.0.AppImage <span class="measured">(151.9 MB)</span>
                 </a>
               </div>
             </div>
 
             <div class="cmd-box">
               <div class="cmd-head">
-                <span id="terminal-label">One-click install (desktop app + launcher)</span>
+                <span id="terminal-label">Quick launch (Linux x64 AppImage)</span>
                 <button type="button" class="btn btn--small" data-copy-target="install-cmd">Copy command</button>
               </div>
-              <pre><code class="measured" id="install-cmd">curl -fsSL https://darkangle4022211-cpu.github.io/install.sh | bash</code></pre>
+              <pre><code class="measured" id="install-cmd">chmod +x HyperDrain-1.3.0.AppImage &amp;&amp; ./HyperDrain-1.3.0.AppImage --no-sandbox</code></pre>
             </div>
 
             <ul class="notes-list" id="latest-changelog">
-              <li>Completely free access for everyone with anonymous install telemetry</li>
-              <li>Quality picker in download prompt and fixed single-episode MoviesMod downloads</li>
+              <li>Free access for everyone with trial &amp; paywall removed</li>
+              <li>Quality picker for Movies, Episodes, Season ZIPs &amp; Anime + fixed single-episode downloads</li>
               <li>Saved Sites locked to MoviesMod &amp; HiAnime with Check Domains and Add Domain</li>
+              <li>Home workspace with HyperDrain AI diagnostics, Media Library &amp; ZIP extraction</li>
             </ul>
           </div>
         </div>
@@ -317,7 +334,7 @@
               <tr>
                 <th>Version</th>
                 <th>Published</th>
-                <th>Package</th>
+                <th>AppImage</th>
                 <th>Notes</th>
               </tr>
             </thead>
@@ -325,7 +342,7 @@
               <tr>
                 <td class="measured">v1.3.0</td>
                 <td class="measured">Dec 13, 2026</td>
-                <td><a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/hyperdrain_1.3.0_amd64.deb" download>hyperdrain_1.3.0_amd64.deb</a> <span class="measured muted">(123.9 MB)</span></td>
+                <td><a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/HyperDrain-1.3.0.AppImage" download="HyperDrain-1.3.0.AppImage">HyperDrain-1.3.0.AppImage</a> <span class="measured muted">(151.9 MB)</span></td>
                 <td><a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">Release</a></td>
               </tr>
             </tbody>
@@ -360,7 +377,7 @@
                 </label>
                 <label class="field">
                   <span>Version and OS</span>
-                  <input type="text" id="review-env" name="env" value="v1.3.0 on Ubuntu x64" maxlength="80" required>
+                  <input type="text" id="review-env" name="env" value="v1.3.0 on Linux x64 AppImage" maxlength="80" required>
                 </label>
               </div>
 
@@ -405,7 +422,7 @@
           <img src="./assets/icons/hyperdrain.png" alt="" width="24" height="24">
           <span class="brand-name">HyperDrain</span>
         </a>
-        <p class="footer-desc">Go and Electron download manager by Hamza Zafar.</p>
+        <p class="footer-desc">Free 32-stream desktop downloader &amp; media hub by Muhammad Hamza Zafar (Linux AppImage · Windows planned).</p>
       </div>
 
       <div class="footer-links-row">
@@ -418,6 +435,6 @@
     <div id="live-status" class="visually-hidden" aria-live="polite"></div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
-# HyperDrain — Official Profile & Installer
+# HyperDrain — Official Profile & AppImage Portal
 
 Live site: https://darkangle4022211-cpu.github.io/
 
-- Exclusive HyperDrain showcase & distribution portal.
-- Auto-syncs `.deb` system installers, release notes, and public manifests from `darkangle4022211-cpu/hyperdrain-releases` (`install.sh` + GitHub Releases), keeping application source private.
+- Exclusive HyperDrain showcase & Linux x64 `.AppImage` portal (Windows build planned for a future release).
+- Auto-syncs `.AppImage` releases, changelogs, and manifests from `darkangle4022211-cpu/hyperdrain-releases`.
 - Community reviews and comments powered by GitHub `review` issues.

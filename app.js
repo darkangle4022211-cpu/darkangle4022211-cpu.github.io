@@ -1,48 +1,48 @@
 const REPO = "darkangle4022211-cpu/hyperdrain-releases";
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const REVIEWS_API = `https://api.github.com/repos/${REPO}/issues?labels=review&state=all&per_page=20`;
-const CACHE_KEY = "hyperdrain_releases_cache_v6";
-const INSTALLER_SCRIPT_URL = "https://darkangle4022211-cpu.github.io/install.sh";
+const CACHE_KEY = "hyperdrain_releases_cache_v7";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const HERO_SCREENS = [
   {
     src: "./assets/screenshots/search-discover.webp",
-    alt: "HyperDrain desktop console displaying Search and Discover catalog filters",
-    caption: "Filter catalogs by genre, year, and rating inside HyperDrain."
+    alt: "HyperDrain v1.3.0 Search and Discover showing Movies, Web Series, Anime, and Animation",
+    caption: "Search Movies, Web Series, Anime, and Animation with automatic quality and language selection."
   },
   {
-    src: "./assets/screenshots/extension-hub.webp",
-    alt: "HyperDrain Universal Browser Extension Hub ready to connect Chrome, Brave, Edge, and Firefox",
-    caption: "One-click browser extension relays authenticated links to desktop."
+    src: "./assets/screenshots/home-ai.webp",
+    alt: "HyperDrain v1.3.0 Home workspace with feature tour and HyperDrain AI assistant",
+    caption: "Home workspace with quick actions, Media Library links, and live-aware HyperDrain AI assistant."
   },
   {
     src: "./assets/screenshots/active-downloads.webp",
-    alt: "HyperDrain Active Downloads console showing 60-second throughput and disk write meters",
-    caption: "Live 60-second throughput graph and disk write rate."
+    alt: "HyperDrain v1.3.0 Active Downloads with 60-second throughput graph and 32 parallel worker bars",
+    caption: "Live 60-second throughput & disk write graph across 32 dynamic work-stealing workers."
   },
   {
-    src: "./assets/screenshots/websites-browser.webp",
-    alt: "HyperDrain built-in protected Websites browser with custom launcher",
-    caption: "Isolated Websites browser detects HLS playlists and MP4 streams."
+    src: "./assets/screenshots/saved-sites.webp",
+    alt: "HyperDrain v1.3.0 Saved Sites locked to MoviesMod and HiAnime with Check Domains and Add Domain",
+    caption: "Default sources locked cleanly to MoviesMod & HiAnime with Check Domains and manual Add Domain."
   }
 ];
 
 const WORKSPACE_CAPTIONS = [
-  "Universal Browser Extension Hub connecting Chrome, Brave, Edge, and Firefox.",
-  "Search and Discover catalog with category, genre, year, and rating filters.",
-  "Active Downloads console with 60-second throughput and disk telemetry.",
-  "Built-in Websites browser view with stream detection and custom shortcuts."
+  "TMDB Search & Discover with automatic MoviesMod and HiAnime routing, quality picker, and single-episode downloads.",
+  "Home workspace with Continue Watching, organized Media Library, Season ZIP extraction, and HyperDrain AI.",
+  "Active Downloads console tracking 32 parallel WriteAt workers, work-stealing chunks, and 60s disk/network telemetry.",
+  "Saved Sites locked to MoviesMod & HiAnime with daily Check Domains, manual Add Domain, and DPI bypass.",
+  "Universal Browser Extension Hub connecting Chrome, Brave, Edge, Firefox, and Opera over local IPC."
 ];
 
 const BENCH_SCENARIOS = {
   congested: {
     browserStat: "1 socket",
     browserMeter: 0.12,
-    browserNote: "Single TCP stream; copies temp chunks after finish.",
-    hdStat: "32 WriteAt sockets",
+    browserNote: "Single TCP stream; copies partial temp chunks on finish.",
+    hdStat: "32 WriteAt + work-stealing",
     hdMeter: 1,
-    hdNote: "Concurrent byte-range workers with instant fallocate pre-allocation."
+    hdNote: "Concurrent byte ranges with fallocate pre-allocation and dynamic chunk stealing."
   },
   dropout: {
     browserStat: "Restarts on drop",
@@ -50,7 +50,7 @@ const BENCH_SCENARIOS = {
     browserNote: "Wi-Fi drops stall sockets past server keepalive limits.",
     hdStat: "10 s WAL resume",
     hdMeter: 1,
-    hdNote: "SQLite WAL checkpoints every chunk while 10 s watchdog rotates workers."
+    hdNote: "SQLite WAL checkpoints every chunk while 10 s watchdog recycles stalled workers."
   },
   expiring: {
     browserStat: "HTTP 403 abort",
@@ -84,21 +84,14 @@ function escapeHtml(text) {
 
 function classifyAsset(name) {
   const lower = name.toLowerCase();
-  if (lower.endsWith(".deb")) return { priority: 1, label: "Installer (.deb)" };
-  if (lower.endsWith(".exe")) return { priority: 2, label: "Installer (.exe)" };
-  if (lower.endsWith(".msi")) return { priority: 3, label: "Installer (.msi)" };
-  if (lower.endsWith(".snap")) return { priority: 4, label: ".snap" };
+  if (lower.endsWith(".appimage")) return { priority: 1, label: "AppImage (Linux x64)" };
   return { priority: 99, label: name };
 }
 
 function getInstallableAssets(release) {
-  const installable = (release.assets || [])
-    .filter((a) => {
-      const n = a.name.toLowerCase();
-      return !n.endsWith(".json") && !n.endsWith(".yml") && !n.endsWith(".appimage") && !n.endsWith(".tar.gz") && !n.endsWith(".tgz");
-    })
+  return (release.assets || [])
+    .filter((a) => String(a && a.name ? a.name : "").toLowerCase().endsWith(".appimage"))
     .sort((a, b) => classifyAsset(a.name).priority - classifyAsset(b.name).priority);
-  return installable;
 }
 
 function parseChangelog(body) {
@@ -107,10 +100,7 @@ function parseChangelog(body) {
     .split(/\r?\n/)
     .map((line) => line.replace(/^[-*•]\s*/, "").replace(/\*\*/g, "").trim())
     .filter((line) => line && !line.startsWith("#") && !line.startsWith("If you're facing") && !line.startsWith("Email:"))
-    .map((line) => {
-      const colonIdx = line.indexOf(":");
-      return colonIdx > 8 && colonIdx < 60 ? line.slice(0, colonIdx) : line.slice(0, 88);
-    });
+    .map((line) => line.slice(0, 96));
   return lines.length ? lines.slice(0, 4) : ["Production release published on GitHub Releases."];
 }
 
@@ -122,7 +112,10 @@ function renderReleaseTableRows() {
   const toggleBtn = document.getElementById("toggle-all-releases-btn");
   if (!tbody || !allReleasesCache.length) return;
 
-  const visible = showAllReleases ? allReleasesCache : allReleasesCache.slice(0, 5);
+  const withAppImage = allReleasesCache.filter((rel) => getInstallableAssets(rel).length > 0);
+  const rowsSource = withAppImage.length ? withAppImage : allReleasesCache;
+  const visible = showAllReleases ? rowsSource : rowsSource.slice(0, 5);
+
   tbody.innerHTML = visible
     .map((rel) => {
       const relAssets = getInstallableAssets(rel);
@@ -130,7 +123,7 @@ function renderReleaseTableRows() {
         ? relAssets
             .map((a) => `<a href="${escapeHtml(a.browser_download_url)}" download="${escapeHtml(a.name)}">${escapeHtml(a.name)}</a> <span class="measured muted">(${escapeHtml(formatBytes(a.size))})</span>`)
             .join(", ")
-        : `<span class="muted">Installer archive</span>`;
+        : `<span class="muted">Pre-AppImage release</span>`;
       return `
         <tr>
           <td class="measured">${escapeHtml(rel.tag_name)}</td>
@@ -143,13 +136,13 @@ function renderReleaseTableRows() {
     .join("");
 
   if (toggleBtn) {
-    if (allReleasesCache.length <= 5) {
+    if (rowsSource.length <= 5) {
       toggleBtn.hidden = true;
     } else {
       toggleBtn.hidden = false;
       toggleBtn.textContent = showAllReleases
         ? "Show fewer releases"
-        : `Show all ${allReleasesCache.length} releases`;
+        : `Show all ${rowsSource.length} releases`;
     }
   }
 }
@@ -157,7 +150,9 @@ function renderReleaseTableRows() {
 function renderReleases(releases, statusLabel) {
   if (!Array.isArray(releases) || !releases.length) return;
   allReleasesCache = releases;
-  const latest = releases[0];
+
+  const appImageReleases = releases.filter((r) => getInstallableAssets(r).length > 0);
+  const latest = appImageReleases[0] || releases[0];
   const tag = latest.tag_name || "v1.3.0";
   const dateStr = formatDate(latest.published_at);
   const assets = getInstallableAssets(latest);
@@ -174,25 +169,23 @@ function renderReleases(releases, statusLabel) {
   const terminalLabel = document.getElementById("terminal-label");
   const reviewEnv = document.getElementById("review-env");
 
+  const visibleCount = appImageReleases.length || releases.length;
   if (headerDownloadBtn) headerDownloadBtn.textContent = `Get ${tag}`;
-  if (allReleasesBtn) allReleasesBtn.textContent = `All releases (${releases.length})`;
+  if (allReleasesBtn) allReleasesBtn.textContent = `All releases (${visibleCount})`;
   if (latestTagDisplay) latestTagDisplay.textContent = tag;
   if (latestDateDisplay) latestDateDisplay.textContent = dateStr;
-  if (reviewEnv && /^v\d+\.\d+\.\d+ on Ubuntu x64$/.test(reviewEnv.value)) {
-    reviewEnv.value = `${tag} on Ubuntu x64`;
+  if (reviewEnv && /^v\d+\.\d+\.\d+ on /i.test(reviewEnv.value)) {
+    reviewEnv.value = `${tag} on Linux x64 AppImage`;
   }
 
   if (assets.length) {
     const primary = assets[0];
-    const primaryInfo = classifyAsset(primary.name);
     const sizeText = formatBytes(primary.size);
 
     if (heroBtn) {
       heroBtn.href = primary.browser_download_url;
       heroBtn.setAttribute("download", primary.name);
-      heroBtn.textContent = primary.name.toLowerCase().endsWith(".deb")
-        ? "Install HyperDrain (.deb)"
-        : `Download ${primaryInfo.label}`;
+      heroBtn.textContent = "Download HyperDrain (.AppImage)";
     }
 
     if (heroAssetMeta) {
@@ -210,8 +203,8 @@ function renderReleases(releases, statusLabel) {
     }
 
     if (installCmd && terminalLabel) {
-      terminalLabel.textContent = "One-click install (desktop app + launcher)";
-      installCmd.textContent = `curl -fsSL ${INSTALLER_SCRIPT_URL} | bash`;
+      terminalLabel.textContent = "Quick launch (Linux x64 AppImage)";
+      installCmd.textContent = `chmod +x ${primary.name} && ./${primary.name} --no-sandbox`;
     }
   }
 
@@ -223,7 +216,7 @@ function renderReleases(releases, statusLabel) {
   renderReleaseTableRows();
 
   const syncEl = document.getElementById("releases-sync-status");
-  if (syncEl) syncEl.textContent = `${tag} ${statusLabel} (${releases.length})`;
+  if (syncEl) syncEl.textContent = `${tag} ${statusLabel} (${visibleCount})`;
 }
 
 async function loadReleases(force = false) {
@@ -262,7 +255,6 @@ async function loadReleases(force = false) {
   }
 }
 
-// Pre-decode all stacked stage images for 0ms instant tab switches
 function warmStageImages() {
   document.querySelectorAll(".stage-img").forEach((img) => {
     if (img.decode) {
@@ -432,7 +424,7 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
       await navigator.clipboard.writeText(text);
       const prev = button.textContent;
       button.textContent = "Copied";
-      if (status) status.textContent = "Install command copied.";
+      if (status) status.textContent = "Launch command copied.";
       window.setTimeout(() => { button.textContent = prev; }, 1600);
     } catch {
       if (status) status.textContent = "Copy failed.";
@@ -468,7 +460,7 @@ if (reviewForm) {
 
     const formatted = [
       `**Rating:** ${rating}/5`,
-      `**Version / OS:** ${env || "Linux"}`,
+      `**Version / OS:** ${env || "Linux x64 AppImage"}`,
       "",
       body
     ].join("\n");
@@ -479,11 +471,12 @@ if (reviewForm) {
       body: formatted
     });
 
-    if (reviewHelp) reviewHelp.textContent = "Prepared a pre-filled issue draft in a new GitHub tab.";
-    window.open(`https://github.com/${REPO}/issues/new?${params.toString()}`, "_blank", "noopener,noreferrer");
+    const url = `https://github.com/${REPO}/issues/new?${params.toString()}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    if (reviewHelp) reviewHelp.textContent = "Opened prefilled review form on GitHub Issues.";
   });
 }
 
-warmStageImages();
-loadReleases(false);
+loadReleases();
 loadReviews();
+warmStageImages();
