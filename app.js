@@ -1,7 +1,7 @@
 const REPO = "darkangle4022211-cpu/hyperdrain-releases";
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const REVIEWS_API = `https://api.github.com/repos/${REPO}/issues?labels=review&state=all&per_page=20`;
-const CACHE_KEY = "hyperdrain_releases_cache_v5";
+const CACHE_KEY = "hyperdrain_releases_cache_v6";
 const INSTALLER_SCRIPT_URL = "https://darkangle4022211-cpu.github.io/install.sh";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
@@ -158,7 +158,7 @@ function renderReleases(releases, statusLabel) {
   if (!Array.isArray(releases) || !releases.length) return;
   allReleasesCache = releases;
   const latest = releases[0];
-  const tag = latest.tag_name || "v1.1.0";
+  const tag = latest.tag_name || "v1.3.0";
   const dateStr = formatDate(latest.published_at);
   const assets = getInstallableAssets(latest);
 
@@ -258,7 +258,7 @@ async function loadReleases(force = false) {
       renderReleases(published, "live");
     }
   } catch {
-    if (syncEl) syncEl.textContent = "v1.1.0 cached";
+    if (syncEl) syncEl.textContent = "v1.3.0 cached";
   }
 }
 
