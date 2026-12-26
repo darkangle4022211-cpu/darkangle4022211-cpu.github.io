@@ -118,12 +118,7 @@ function renderReleaseTableRows() {
 
   tbody.innerHTML = visible
     .map((rel) => {
-      const relAssets = getInstallableAssets(rel);
-      const packagesHtml = relAssets.length
-        ? relAssets
-            .map((a) => `<a href="${escapeHtml(a.browser_download_url)}" download="${escapeHtml(a.name)}">${escapeHtml(a.name)}</a> <span class="measured muted">(${escapeHtml(formatBytes(a.size))})</span>`)
-            .join(", ")
-        : `<span class="muted">Pre-AppImage release</span>`;
+      const packagesHtml = `<a href="#install">Install latest version</a>`;
       return `
         <tr>
           <td class="measured">${escapeHtml(rel.tag_name)}</td>
@@ -170,7 +165,7 @@ function renderReleases(releases, statusLabel) {
   const reviewEnv = document.getElementById("review-env");
 
   const visibleCount = appImageReleases.length || releases.length;
-  if (headerDownloadBtn) headerDownloadBtn.textContent = `Get ${tag}`;
+  if (headerDownloadBtn) { headerDownloadBtn.textContent = "Install HyperDrain"; headerDownloadBtn.href = "#install"; }
   if (allReleasesBtn) allReleasesBtn.textContent = `All releases (${visibleCount})`;
   if (latestTagDisplay) latestTagDisplay.textContent = tag;
   if (latestDateDisplay) latestDateDisplay.textContent = dateStr;
@@ -179,32 +174,25 @@ function renderReleases(releases, statusLabel) {
   }
 
   if (assets.length) {
-    const primary = assets[0];
-    const sizeText = formatBytes(primary.size);
 
     if (heroBtn) {
-      heroBtn.href = primary.browser_download_url;
-      heroBtn.setAttribute("download", primary.name);
-      heroBtn.textContent = "Download HyperDrain (.AppImage)";
+      heroBtn.href = "#install";
+      heroBtn.removeAttribute("download");
+      heroBtn.textContent = "Install HyperDrain";
     }
 
     if (heroAssetMeta) {
-      heroAssetMeta.textContent = sizeText ? `${primary.name} (${sizeText})` : primary.name;
+      heroAssetMeta.textContent = `Latest release: ${tag} · Linux x64`;
     }
 
     if (latestAssetsEl) {
-      latestAssetsEl.innerHTML = assets
-        .map((a) => `
-          <a class="chip chip--cool" href="${escapeHtml(a.browser_download_url)}" download="${escapeHtml(a.name)}">
-            ${escapeHtml(a.name)} <span class="measured">(${escapeHtml(formatBytes(a.size))})</span>
-          </a>
-        `)
-        .join("");
+      latestAssetsEl.innerHTML = '<a class="chip chip--cool" href="./HyperDrain-Setup.sh" download="HyperDrain-Setup.sh">Save setup file</a>';
+
     }
 
     if (installCmd && terminalLabel) {
-      terminalLabel.textContent = "Quick launch (Linux x64 AppImage)";
-      installCmd.textContent = `chmod +x ${primary.name} && ./${primary.name} --no-sandbox`;
+      terminalLabel.textContent = "Automatic desktop installation (Linux x64)";
+      // The setup command stays stable across releases; setup resolves the current version.
     }
   }
 
@@ -251,7 +239,7 @@ async function loadReleases(force = false) {
       renderReleases(published, "live");
     }
   } catch {
-    if (syncEl) syncEl.textContent = "v1.3.0 cached";
+    if (syncEl) syncEl.textContent = "Release history unavailable. Setup still checks for the latest version.";
   }
 }
 
@@ -424,7 +412,7 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
       await navigator.clipboard.writeText(text);
       const prev = button.textContent;
       button.textContent = "Copied";
-      if (status) status.textContent = "Launch command copied.";
+      if (status) status.textContent = "Install command copied. Paste it into Terminal to run setup.";
       window.setTimeout(() => { button.textContent = prev; }, 1600);
     } catch {
       if (status) status.textContent = "Copy failed.";

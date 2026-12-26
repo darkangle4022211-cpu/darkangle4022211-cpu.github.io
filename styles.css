@@ -990,3 +990,6 @@
     margin-left: 0;
   }
 }
+
+/* Keep setup instructions readable on narrow screens. */
+#install{scroll-margin-top:96px;min-width:0}#install p{line-height:1.6}#install pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
