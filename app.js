@@ -1,7 +1,7 @@
 const REPO = "darkangle4022211-cpu/hyperdrain-releases";
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
 const REVIEWS_API = `https://api.github.com/repos/${REPO}/issues?labels=review&state=all&per_page=20`;
-const CACHE_KEY = "hyperdrain_releases_cache_v7";
+const CACHE_KEY = "hyperdrain_releases_cache_v8";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const HERO_SCREENS = [
@@ -148,7 +148,7 @@ function renderReleases(releases, statusLabel) {
 
   const appImageReleases = releases.filter((r) => getInstallableAssets(r).length > 0);
   const latest = appImageReleases[0] || releases[0];
-  const tag = latest.tag_name || "v1.3.0";
+  const tag = latest.tag_name || "v1.3.4";
   const dateStr = formatDate(latest.published_at);
   const assets = getInstallableAssets(latest);
 
