@@ -993,3 +993,6 @@
 
 /* Keep setup instructions readable on narrow screens. */
 #install{scroll-margin-top:96px;min-width:0}#install p{line-height:1.6}#install pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+
+#install .install-steps{padding-left:1.4em;line-height:1.7}
+#install .install-steps li+li{margin-top:.7em}

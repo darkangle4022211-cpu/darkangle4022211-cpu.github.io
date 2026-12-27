@@ -37,7 +37,7 @@
         <a href="https://github.com/darkangle4022211-cpu/hyperdrain-releases" target="_blank" rel="noopener noreferrer">Releases</a>
       </nav>
 
-      <a class="btn btn--small" id="header-download-btn" href="#install">Install HyperDrain</a>
+      <a class="btn btn--small" id="header-download-btn" href="./HyperDrain-Setup-amd64.deb" download="HyperDrain-Setup-amd64.deb">Install HyperDrain</a>
     </div>
   </header>
 
@@ -52,11 +52,11 @@
             <a
               class="btn btn--primary"
               id="primary-download-btn"
-              href="#install">Install HyperDrain</a>
+              href="./HyperDrain-Setup-amd64.deb" download="HyperDrain-Setup-amd64.deb">Install HyperDrain</a>
             <a class="btn" href="#releases" id="hero-all-releases-btn">All releases</a>
           </div>
 
-          <p class="intro-note"><span class="measured" id="hero-asset-meta">Linux x64</span> — setup installs HyperDrain and adds it to your applications menu. No manual package handling.</p>
+          <p class="intro-note"><span class="measured" id="hero-asset-meta">Ubuntu / Debian · x64</span> — open the installer, approve installation, then open HyperDrain. No terminal needed.</p>
         </div>
 
         <figure class="intro-stage">
@@ -268,7 +268,7 @@
         <div class="releases-header">
           <div class="section-head">
             <h2>Install HyperDrain &amp; release log</h2>
-            <p class="lead">Run setup once. It retrieves and verifies the latest version automatically.</p>
+            <p class="lead">Install with your software manager. HyperDrain retrieves the latest app automatically on first launch.</p>
           </div>
           <div class="sync-bar">
             <span class="measured sync-label" id="releases-sync-status">v1.3.0 synced</span>
@@ -280,7 +280,7 @@
           <dl class="req-list">
             <div class="req-row">
               <dt>Installation</dt>
-              <dd>Managed Linux x64 desktop app with an applications-menu launcher</dd>
+              <dd>Graphical installer for Ubuntu / Debian x64 desktops</dd>
             </div>
             <div class="req-row">
               <dt>Future platforms</dt>
@@ -297,22 +297,18 @@
           </dl>
 
           <div class="install-console" id="install">
-            <h3>Install for your user account</h3>
-            <p>Copy the command below into Terminal, then approve setup. It installs HyperDrain automatically and keeps the download files out of your way. No sudo needed.</p>
-            <p>Prefer a setup file? <a class="chip chip--cool" href="./HyperDrain-Setup.sh" download="HyperDrain-Setup.sh">Save HyperDrain setup</a> Run it with <code>bash ~/Downloads/HyperDrain-Setup.sh</code>.</p>
-            <p class="muted">Linux x64 with Python 3 and AppImage/FUSE 2 support. Setup never stops active downloads or changes system packages.</p>
+            <h3>Install HyperDrain without a terminal</h3>
+            <p><a class="btn" id="native-install-btn" href="./HyperDrain-Setup-amd64.deb" download="HyperDrain-Setup-amd64.deb">Install HyperDrain</a></p>
+            <ol class="install-steps">
+              <li>Click <strong>Install HyperDrain</strong> and open the small installer from your browser’s downloads.</li>
+              <li>Choose <strong>Software Install</strong> or <strong>App Center</strong>, click <strong>Install</strong>, and approve your PC’s password prompt. If the file opens as an archive, right-click it and choose your software installer.</li>
+              <li>Open <strong>HyperDrain</strong> from your applications menu. A progress window downloads and verifies the latest app, then opens it automatically.</li>
+            </ol>
+            <p class="muted">For Ubuntu / Debian x64 desktops with a graphical software installer. Internet is needed for setup. Your software manager installs the required support libraries. The browser downloads only the small setup file; you do not handle an AppImage.</p>
             <div class="console-top">
               <span class="measured" id="latest-tag-display">Latest stable release</span>
               <span class="measured" id="latest-date-display">Resolved by setup</span>
-              <div class="asset-links" id="latest-assets"><span class="muted">Setup always selects the latest release.</span></div>
-            </div>
-
-            <div class="cmd-box">
-              <div class="cmd-head">
-                <span id="terminal-label">Automatic desktop installation (Linux x64)</span>
-                <button type="button" class="btn btn--small" data-copy-target="install-cmd">Copy command</button>
-              </div>
-              <pre><code class="measured" id="install-cmd">python3 -c 'import subprocess,urllib.request,time; subprocess.run(["bash"], input=urllib.request.urlopen("https://darkangle4022211-cpu.github.io/install.sh?setup="+str(time.time_ns())).read(), check=True)'</code></pre>
+              <div class="asset-links" id="latest-assets"><a class="chip chip--cool" href="./HyperDrain-Setup-amd64.deb.sha256">Installer checksum</a></div>
             </div>
 
             <ul class="notes-list" id="latest-changelog">

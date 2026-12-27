@@ -157,7 +157,7 @@ def atomic_copy(source, dest, mode):
         Path(temporary).unlink(missing_ok=True)
 
 
-def install(source=None, home=None, data_home=None, status=print, integrate=True, extract_icon=True):
+def install(source=None, home=None, data_home=None, status=print, integrate=True, extract_icon=True, desktop_entries=True):
     if platform.system() != 'Linux' or platform.machine().lower() not in ('x86_64', 'amd64'):
         raise RuntimeError('HyperDrain setup currently supports Linux x64 PCs only.')
     source = source or ReleaseSource()
@@ -208,7 +208,9 @@ def install(source=None, home=None, data_home=None, status=print, integrate=True
                          + '\nTerminal=false\nCategories=Network;FileTransfer;\nStartupWMClass=hyperdrain\nMimeType=x-scheme-handler/hyperdrain;\n')
         record = stage / 'installation.json'
         record.write_text(json.dumps({'version': manifest['version'], 'sha256': asset['sha256'], 'source': asset['url']}, indent=2) + '\n')
-        changes = [(payload, executable, 0o755), (wrapper, launcher, 0o755), (entry, desktop, 0o644), (record, managed / 'installation.json', 0o644)]
+        changes = [(payload, executable, 0o755), (record, managed / 'installation.json', 0o644)]
+        if desktop_entries:
+            changes.extend([(wrapper, launcher, 0o755), (entry, desktop, 0o644)])
         if staged_icon:
             changes.append((staged_icon, icon, 0o644))
         snapshots, committed = [], []
@@ -248,7 +250,7 @@ def install(source=None, home=None, data_home=None, status=print, integrate=True
                 else:
                     target.unlink(missing_ok=True)
             raise
-    if integrate:
+    if integrate and desktop_entries:
         for command in (['update-desktop-database', str(desktop.parent)],
                         ['xdg-mime', 'default', 'hyperdrain.desktop', 'x-scheme-handler/hyperdrain']):
             if shutil.which(command[0]):
@@ -281,15 +283,16 @@ class Interface:
             print(message, flush=True)
 
     def finish(self):
-        if self.progress:
+        progress, self.progress = self.progress, None
+        if progress:
             try:
-                self.progress.stdin.write('100\n')
-                self.progress.stdin.close()
-                self.progress.wait(timeout=5)
+                progress.stdin.write('100\n')
+                progress.stdin.close()
+                progress.wait(timeout=5)
             except (OSError, subprocess.SubprocessError):
-                self.progress.terminate()
+                progress.terminate()
                 try:
-                    self.progress.wait(timeout=5)
+                    progress.wait(timeout=5)
                 except subprocess.SubprocessError:
                     pass
 

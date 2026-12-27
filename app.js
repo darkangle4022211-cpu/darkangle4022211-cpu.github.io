@@ -160,12 +160,10 @@ function renderReleases(releases, statusLabel) {
   const latestDateDisplay = document.getElementById("latest-date-display");
   const latestAssetsEl = document.getElementById("latest-assets");
   const latestChangelogEl = document.getElementById("latest-changelog");
-  const installCmd = document.getElementById("install-cmd");
-  const terminalLabel = document.getElementById("terminal-label");
   const reviewEnv = document.getElementById("review-env");
 
   const visibleCount = appImageReleases.length || releases.length;
-  if (headerDownloadBtn) { headerDownloadBtn.textContent = "Install HyperDrain"; headerDownloadBtn.href = "#install"; }
+  if (headerDownloadBtn) { headerDownloadBtn.textContent = "Install HyperDrain"; headerDownloadBtn.href = "./HyperDrain-Setup-amd64.deb"; headerDownloadBtn.download = "HyperDrain-Setup-amd64.deb"; }
   if (allReleasesBtn) allReleasesBtn.textContent = `All releases (${visibleCount})`;
   if (latestTagDisplay) latestTagDisplay.textContent = tag;
   if (latestDateDisplay) latestDateDisplay.textContent = dateStr;
@@ -176,23 +174,17 @@ function renderReleases(releases, statusLabel) {
   if (assets.length) {
 
     if (heroBtn) {
-      heroBtn.href = "#install";
-      heroBtn.removeAttribute("download");
+      heroBtn.href = "./HyperDrain-Setup-amd64.deb";
+      heroBtn.download = "HyperDrain-Setup-amd64.deb";
       heroBtn.textContent = "Install HyperDrain";
     }
 
     if (heroAssetMeta) {
-      heroAssetMeta.textContent = `Latest release: ${tag} · Linux x64`;
+      heroAssetMeta.textContent = `Latest release: ${tag} · Ubuntu / Debian x64`;
     }
 
     if (latestAssetsEl) {
-      latestAssetsEl.innerHTML = '<a class="chip chip--cool" href="./HyperDrain-Setup.sh" download="HyperDrain-Setup.sh">Save setup file</a>';
-
-    }
-
-    if (installCmd && terminalLabel) {
-      terminalLabel.textContent = "Automatic desktop installation (Linux x64)";
-      // The setup command stays stable across releases; setup resolves the current version.
+      latestAssetsEl.innerHTML = '<a class="chip chip--cool" href="./HyperDrain-Setup-amd64.deb.sha256">Installer checksum</a>';
     }
   }
 
@@ -400,25 +392,6 @@ async function loadReviews() {
     listEl.innerHTML = `<div class="review-empty"><p>View and post reviews directly on <a href="https://github.com/${REPO}/issues?q=label%3Areview" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p></div>`;
   }
 }
-
-document.querySelectorAll("[data-copy-target]").forEach((button) => {
-  button.addEventListener("click", async () => {
-    const id = button.getAttribute("data-copy-target");
-    const target = id ? document.getElementById(id) : null;
-    const status = document.getElementById("live-status");
-    const text = target && target.textContent ? target.textContent.trim() : "";
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      const prev = button.textContent;
-      button.textContent = "Copied";
-      if (status) status.textContent = "Install command copied. Paste it into Terminal to run setup.";
-      window.setTimeout(() => { button.textContent = prev; }, 1600);
-    } catch {
-      if (status) status.textContent = "Copy failed.";
-    }
-  });
-});
 
 const refreshBtn = document.getElementById("refresh-releases-btn");
 if (refreshBtn) refreshBtn.addEventListener("click", () => loadReleases(true));
